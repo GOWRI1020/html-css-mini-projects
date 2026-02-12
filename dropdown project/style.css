@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+/* NAVBAR */
+header {
+  background: #111;
+  padding: 15px;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: block;
+}
+
+/* DROPDOWN */
+.dropdown-menu,
+.submenu-menu {
+  display: none;
+  position: absolute;
+  background: white;
+  top: 100%;
+  left: 0;
+  min-width: 150px;
+}
+
+.dropdown-menu li a,
+.submenu-menu li a {
+  color: black;
+}
+
+/* SHOW ON HOVER */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* SUBMENU */
+.submenu {
+  position: relative;
+}
+
+.submenu-menu {
+  top: 0;
+  left: 100%;
+}
+
+.submenu:hover .submenu-menu {
+  display: block;
+}
+
+/* HOVER EFFECT */
+.dropdown-menu li a:hover,
+.submenu-menu li a:hover {
+  background: #eee;
+}
