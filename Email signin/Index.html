@@ -8,17 +8,22 @@
 <body>
 
 <div class="box">
-  <h2>Signup for Myntra</h2>
-  <hr>
-  <p>
-    Enter your email below to receive the latest updates.
-  </p>
+  <h2>Join Myntra</h2>
+  <p class="subtitle">Get updates on latest trends & offers</p>
 
-  <form>
-    <input type="email" placeholder="Email" required>
-    <button type="submit">Submit</button>
+  <form id="form">
+    <div class="input_group">
+      <input type="email" id="email" required>
+      <label>Email Address</label>
+    </div>
+
+    <button type="submit">Subscribe</button>
+    <small class="note">We respect your privacy. No spam ever.</small>
   </form>
+
+  <p class="success" id="successMsg">✅ Subscribed successfully!</p>
 </div>
 
 </body>
 </html>
+

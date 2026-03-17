@@ -1,93 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Application Form</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="container">
-      <div class="apply_box">
-        <h1>
-          Job Application
-          <span class="title_small">(Web)</span>
-        </h1>
-        <form action="">
-          <div class="form_container">
-            <div class="form_control">
-              <label for="first_name"> First Name </label>
-              <input
-                id="first_name"
-                name="first_name"
-                placeholder="Enter First Name..."
-              />
-            </div>
-            <div class="form_control">
-              <label for="last_name"> Last Name </label>
-              <input
-                id="last_name"
-                name="last_name"
-                placeholder="Enter Last Name..."
-              />
-            </div>
-            <div class="form_control">
-              <label for="email"> Email </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter Email..."
-              />
-            </div>
-            <div class="form_control">
-              <label for="job_role"> Job Role </label>
-              <select id="job_role" name="job_role">
-                <option value="">Select Job Role</option>
-                <option value="frontend">Frontend Developer</option>
-                <option value="backend">Backend Developer</option>
-                <option value="full_stack">Full Stack Developer</option>
-                <option value="ui_ux">UI UX Designer</option>
-              </select>
-            </div>
-            <div class="textarea_control">
-              <label for="address"> Address </label>
-              <textarea
-                id="address"
-                name="address"
-                row="4"
-                cols="50"
-                placeholder="Enter Address"
-              ></textarea>
-            </div>
-            <div class="form_control">
-              <label for="city"> City </label>
-              <input id="city" name="city" placeholder="Enter City Name..." />
-            </div>
-            <div class="form_control">
-              <label for="pincode"> Pincode </label>
-              <input
-                type="number"
-                id="pincode"
-                name="pincode"
-                placeholder="Enter Pincode Name..."
-              />
-            </div>
-            <div class="form_control">
-              <label for="date"> Date </label>
-              <input value="2022-01-10" type="date" id="date" name="date" />
-            </div>
-            <div class="form_control">
-              <label for="upload"> Upload Your CV </label>
-              <input type="file" id="upload" name="upload" />
-            </div>
-          </div>
-          <div class="button_container">
-            <button type="submit">Apply Now</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi Step Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container {
+  width: 420px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.phone-group {
+  display: flex;
+  gap: 10px;
+}
+
+.phone-group select {
+  width: 40%;
+}
+
+.phone-group input {
+  width: 60%;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #667eea;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.progress {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.progress div {
+  flex: 1;
+  height: 5px;
+  background: #ccc;
+  margin: 0 5px;
+}
+
+.progress .active {
+  background: #667eea;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="progress">
+  <div class="active"></div>
+  <div></div>
+  <div></div>
+</div>
+
+<form id="form">
+
+<!-- Step 1 -->
+<div class="step active">
+  <h3>Personal Info</h3>
+  <input type="text" placeholder="First Name" required>
+  <input type="text" placeholder="Last Name" required>
+  <input type="email" placeholder="Email" required>
+
+  <!-- Country Dropdown -->
+  <select required>
+    <option value="">Select Country</option>
+    <option value="India">India</option>
+    <option value="USA">United States</option>
+    <option value="UK">United Kingdom</option>
+    <option value="Australia">Australia</option>
+    <option value="Canada">Canada</option>
+  </select>
+
+  <!-- Phone with Country Code -->
+  <div class="phone-group">
+    <select required>
+      <option value="">Code</option>
+      <option value="+91">+91 (India)</option>
+      <option value="+1">+1 (USA)</option>
+      <option value="+44">+44 (UK)</option>
+      <option value="+61">+61 (Australia)</option>
+      <option value="+1">+1 (Canada)</option>
+    </select>
+    <input type="tel" placeholder="Phone Number" required>
+  </div>
+</div>
+
+<!-- Step 2 -->
+<div class="step">
+  <h3>Job Details</h3>
+  <select required>
+    <option value="">Select Role</option>
+    <option>Frontend Developer</option>
+    <option>Backend Developer</option>
+    <option>Python Developer</option>
+    <option>Data Engineer</option>
+    <option>UI/UX Developer</option>
+    <option>Software Development Engineer</option>
+    <option>DevOps</option>
+
+  </select>
+  <textarea placeholder="Address"></textarea>
+</div>
+
+<!-- Step 3 -->
+<div class="step">
+  <h3>Upload</h3>
+  <input type="file">
+  <input type="date">
+</div>
+
+<div class="buttons">
+  <button type="button" id="prev">Previous</button>
+  <button type="button" id="next">Next</button>
+</div>
+
+</form>
+</div>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const nextBtn = document.getElementById('next');
+const prevBtn = document.getElementById('prev');
+const progress = document.querySelectorAll('.progress div');
+
+let current = 0;
+
+function showStep(index) {
+  steps.forEach((step, i) => {
+    step.classList.toggle('active', i === index);
+    progress[i].classList.toggle('active', i <= index);
+  });
+
+  prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+  nextBtn.textContent = index === steps.length - 1 ? 'Submit' : 'Next';
+}
+
+nextBtn.addEventListener('click', () => {
+  if (current < steps.length - 1) {
+    current++;
+    showStep(current);
+  } else {
+    alert('Form Submitted');
+  }
+});
+
+prevBtn.addEventListener('click', () => {
+  if (current > 0) {
+    current--;
+    showStep(current);
+  }
+});
+
+showStep(current);
+</script>
+
+</body>
 </html>
